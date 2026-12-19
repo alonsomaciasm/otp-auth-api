@@ -45,6 +45,8 @@ class Settings(BaseSettings):
     IP_SCORE_API_KEY: str = ""
     PASSWORD_TESTER_API_URL: str = "http://password-tester-api:8000"
     EMAIL_TESTER_API_URL: str = "http://email-tester-api:8000"
+    HTTP_CLIENT_TIMEOUT_SECONDS: float = 0.5
+    REDIS_CACHE_TTL_SECONDS: int = 300
 
     # OTP Config
     OTP_EXPIRE_SECONDS: int = 300  # 5 minutes
