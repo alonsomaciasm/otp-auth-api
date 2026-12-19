@@ -23,8 +23,8 @@ async def attack_worker(client: httpx.AsyncClient, queue: asyncio.Queue, blocked
         t0 = time.perf_counter()
         try:
             resp = await client.post(
-                f"{TARGET_URL}/api/v1/auth/otp/request",
-                json={"email": "victim@it2id.cc", "pow_nonce": 0, "challenge_token": "invalid.token.sig"},
+                f"{TARGET_URL}/api/v1/auth/request-otp",
+                json={"email": "victim@it2id.cc", "pow_nonce": "0", "pow_challenge_token": "invalid.token.sig"},
             )
             latencies.append((time.perf_counter() - t0) * 1000)
             if resp.status_code in (400, 401, 403, 422, 429):
