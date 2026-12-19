@@ -104,3 +104,13 @@ curl http://localhost:8000/api/v1/health
 | `POST` | `/api/v1/auth/request-otp` | Generar y enviar Código OTP con evaluación RBA |
 | `POST` | `/api/v1/auth/verify-otp` | Verificar OTP y emitir Par de Tokens JWT |
 | `POST` | `/api/v1/auth/refresh` | Rotar Refresh Token con detección de reuso DAG |
+
+---
+
+## 🛡️ Seguridad Poscuántica (PQC)
+
+Esta API implementa primitivas criptográficas resistentes a computación cuántica:
+* **Encapsulación de claves (NIST FIPS 203):** `ML-KEM-768` (`app/core/pqc.py` vía `pqcrypto`).
+* **Firmas digitales (NIST FIPS 204):** `ML-DSA-44` (`app/core/pqc.py` vía `pqcrypto`).
+* **Tokens internos:** `JWT_ALGORITHM=HS512` por defecto (resistente al algoritmo de Shor y con margen reforzado frente a Grover).
+* **Pruebas PQC:** `tests/01_test_pqc.py`.
