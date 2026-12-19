@@ -35,9 +35,16 @@ class Settings(BaseSettings):
 
     # Security & Tokens
     JWT_SECRET_KEY: SecretStr = Field(default="SUPER_SECRET_CHANGE_ME_IN_PRODUCTION_KEY_32BYTES_MIN!")
-    JWT_ALGORITHM: str = "HS256"
+    JWT_ALGORITHM: str = "HS512"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 15
     REFRESH_TOKEN_EXPIRE_DAYS: int = 7
+    WEBAUTHN_ORIGIN: str = "http://localhost:8000"
+
+    # External Microservices (Internal Docker DNS / Configurable)
+    IP_SCORE_API_URL: str = "http://ip-score-api:8000"
+    IP_SCORE_API_KEY: str = ""
+    PASSWORD_TESTER_API_URL: str = "http://password-tester-api:8000"
+    EMAIL_TESTER_API_URL: str = "http://email-tester-api:8000"
 
     # OTP Config
     OTP_EXPIRE_SECONDS: int = 300  # 5 minutes

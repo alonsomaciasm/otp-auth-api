@@ -36,7 +36,7 @@ WEBAUTHN_CREDENTIALS: Dict[str, List[dict]] = {}
 
 RP_ID = "localhost"
 RP_NAME = "Enterprise Zero-Trust Auth API"
-ORIGIN = "http://localhost:8000"
+ORIGIN = settings.WEBAUTHN_ORIGIN
 
 
 class RegisterOptionsRequest(BaseModel):

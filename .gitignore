@@ -55,3 +55,7 @@ coverage.xml
 # OS System temporary files
 .DS_Store
 Thumbs.db
+
+# PQC & Research tracking
+PQC_IMPLEMENTATION_LOG.md
+infra/
